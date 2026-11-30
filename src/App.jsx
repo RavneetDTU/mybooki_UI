@@ -6,6 +6,7 @@ import Sidebar from './components/Sidebar';
 import PrivacyPolicy from './components/landingpage/privacy-policy';
 import TermsAndConditions from './components/landingpage/terms-of-service';
 import LandingPage from './pages/LandingPage';
+import WhatsAppSetup from './pages/WhatsAppSetup';
 import Login from './pages/Login';
 import OnboardRestaurant from './pages/OnboardRestaurant';
 import RegistrationPending from './pages/RegistrationPending';
@@ -40,6 +41,7 @@ export default function App() {
       <Routes>
         {/* --- Public Auth Pages (No Sidebar) --- */}
         <Route path="/" element={<LandingPage/>} />
+        <Route path="/whatsapp-setup" element={<WhatsAppSetup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/registration-pending" element={<RegistrationPending />} />
