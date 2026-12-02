@@ -1,4 +1,4 @@
-import { BookOpen, Bot, Calendar, Clock, CreditCard, FileText, Globe, LogOut, Mail, Megaphone, MessageCircle, MessageSquare, PhoneCall, Settings, UserPlus, Users } from 'lucide-react';
+import { BookOpen, Bot, Calendar, CirclePlay, Clock, CreditCard, FileText, Globe, LogOut, Mail, Megaphone, MessageCircle, MessageSquare, PhoneCall, Settings, UserPlus, Users } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 
@@ -50,6 +50,12 @@ function Sidebar() {
                 { path: '/marketing', label: 'Campaigns', icon: Megaphone, active: (path) => path === '/marketing' || path.startsWith('/marketing/campaigns') },
                 { path: '/marketing/leads', label: 'Leads', icon: UserPlus },
                 { path: '/marketing/conversations', label: 'Conversations', icon: MessageSquare },
+            ],
+        },
+        {
+            label: 'Help',
+            items: [
+                { path: '/videos', label: 'Videos', icon: CirclePlay },
             ],
         },
     ];
