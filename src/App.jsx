@@ -19,7 +19,7 @@ import FailedBookings from './pages/FailedBookings';
 import { Guests } from './pages/Guests';
 import { Payments } from './pages/Payments';
 import { Reservations } from './pages/Reservations';
-import { Conversations } from './pages/Conversations';
+import { Email } from './pages/Email';
 import { WhatsAppInbox } from './pages/WhatsAppInbox';
 import { WidgetInbox } from './pages/WidgetInbox';
 import { SetNumber } from './pages/SetNumber';
@@ -57,13 +57,13 @@ export default function App() {
           element={
             <div className="flex min-h-screen">
               <Sidebar />
-              <main className="flex-1 ml-52">
+              <main className="flex-1 ml-52 min-w-0">
                 <Routes>
                   {/* Specific Pages */}
                   <Route path="/reservations" element={<Reservations />} />
                   <Route path="/whatsapp" element={<WhatsAppInbox />} />
                   <Route path="/website-widget" element={<WidgetInbox />} />
-                  <Route path="/email" element={<Conversations channel="email" />} />
+                  <Route path="/email" element={<Email />} />
                   <Route path="/conversations" element={<LegacyConversationsRedirect />} />
                   <Route path="/guests" element={<Guests />} />
                   <Route path="/settings" element={<Settings />} />
