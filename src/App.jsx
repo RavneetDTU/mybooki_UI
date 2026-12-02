@@ -29,6 +29,7 @@ import { Stats } from './pages/Stats';
 import { Widget } from './pages/Widget';
 import WidgetConversations from './pages/WidgetConversations';
 import { Marketing } from './pages/Marketing';
+import { HelpVideos } from './pages/HelpVideos';
 
 function LegacyConversationsRedirect() {
   const [params] = useSearchParams();
@@ -77,6 +78,7 @@ export default function App() {
                   <Route path="/other-calls" element={<Navigate to="/all-calls" replace />} />
                   <Route path="/widget" element={<Widget />} />
                   <Route path="/widget-conversations" element={<WidgetConversations />} />
+                  <Route path="/videos" element={<HelpVideos />} />
 
                   {/* Fallback: If path is unknown, go to Reservations */}
                   {/* <Route path="*" element={<Navigate to="/reservations" replace />} /> */}

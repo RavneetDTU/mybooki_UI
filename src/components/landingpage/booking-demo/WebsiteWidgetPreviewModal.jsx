@@ -43,7 +43,7 @@ export default function WebsiteWidgetPreviewModal({ isOpen, onClose, restaurantI
                             if (run !== runRef.current) return;
                             sessionRef.current = stored;
                             setMessages(saved.messages);
-                            widgetService.shareLocation(stored).catch(() => {});
+                            if (!restaurantId) widgetService.shareLocation(stored).catch(() => {});
                             return;
                         }
                     } catch {
@@ -57,7 +57,7 @@ export default function WebsiteWidgetPreviewModal({ isOpen, onClose, restaurantI
             const result = await widgetService.sendChat({ ...session, kickoff: true, websiteDomain: domain, restaurantId });
             if (run !== runRef.current) return;
             setMessages([{ id: 'welcome', from: 'assistant', text: result.message.content, kind: 'chat' }]);
-            widgetService.shareLocation(session).catch(() => {});
+            if (!restaurantId) widgetService.shareLocation(session).catch(() => {});
         } catch (err) {
             if (run !== runRef.current) return;
             setError(err?.response?.data?.error || err.message || 'The assistant could not be reached.');
@@ -164,7 +164,7 @@ export default function WebsiteWidgetPreviewModal({ isOpen, onClose, restaurantI
                                 {error ? <p className="text-xs text-rose-600">{error}</p> : null}
                             </div>
                             <form onSubmit={send} className="p-2 border-t border-indigo-100 bg-white flex gap-2">
-                                <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Which restaurant would you like?" aria-label="Website widget message" disabled={callState === 'active' || callState === 'connecting'} className="flex-1 text-sm px-3 py-2 rounded-md border border-indigo-100 disabled:bg-slate-50" />
+                                <input value={input} onChange={(event) => setInput(event.target.value)} placeholder={restaurantId ? 'Ask about a table' : 'Which restaurant would you like?'} aria-label="Website widget message" disabled={callState === 'active' || callState === 'connecting'} className="flex-1 text-sm px-3 py-2 rounded-md border border-indigo-100 disabled:bg-slate-50" />
                                 <button type="submit" aria-label="Send widget message" className="w-10 h-10 rounded-md bg-indigo-600 text-white flex items-center justify-center cursor-pointer">
                                     <Send className="w-4 h-4" />
                                 </button>
