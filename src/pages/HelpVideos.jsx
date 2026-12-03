@@ -3,6 +3,18 @@ const VIDEOS = [
         id: 'vfKzPiQr6-U',
         title: 'Restaurant Dashboard Tour',
     },
+    {
+        id: 'aBqApIaQVJo',
+        title: 'WhatsApp Marketing for Restaurants',
+    },
+    {
+        id: 'OgSOYddmtjE',
+        title: 'How to Connect Your Restaurant’s WhatsApp Account to MyBooki',
+    },
+    {
+        id: '4_NjpSSblV8',
+        title: 'Install the Booking Widget on Your Website',
+    },
 ];
 
 export function HelpVideos() {
