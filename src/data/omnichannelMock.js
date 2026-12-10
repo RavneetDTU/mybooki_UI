@@ -11,6 +11,7 @@
 export function resolveBookingSource(source) {
     if (!source) return null;
     const key = String(source).toLowerCase();
+    if (key === 'whatsapp_call' || key === 'whatsapp_voice') return 'whatsapp_call';
     if (key === 'whatsapp' || key === 'wa') return 'whatsapp';
     if (key === 'widget' || key === 'website_widget') return 'widget';
     if (key === 'email') return 'email';
@@ -20,6 +21,7 @@ export function resolveBookingSource(source) {
 
 export const CHANNEL_PRESENTATION = {
     whatsapp: { label: 'WhatsApp', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+    whatsapp_call: { label: 'WhatsApp Call', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
     widget: { label: 'Website Widget', className: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
     email: { label: 'Email', className: 'bg-amber-50 text-amber-800 border-amber-200' },
     phone: { label: 'Phone Call', className: 'bg-slate-100 text-slate-700 border-slate-200' },

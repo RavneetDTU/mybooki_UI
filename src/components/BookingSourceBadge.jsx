@@ -15,6 +15,7 @@ function WhatsAppIcon({ className = 'w-6 h-6' }) {
 
 const ICONS = {
     whatsapp: WhatsAppIcon,
+    whatsapp_call: WhatsAppIcon,
     widget: Globe,
     email: Mail,
     phone: Phone,
@@ -39,7 +40,7 @@ export default function BookingSourceBadge({ source, iconOnly = false }) {
     const Icon = ICONS[resolved];
 
     if (iconOnly) {
-        if (resolved === 'whatsapp') {
+        if (resolved === 'whatsapp' || resolved === 'whatsapp_call') {
             return (
                 <span title={meta.label} aria-label={meta.label} className="inline-flex shrink-0">
                     <WhatsAppIcon className="w-6 h-6" />
@@ -62,7 +63,7 @@ export default function BookingSourceBadge({ source, iconOnly = false }) {
             title={`Booking source: ${meta.label}`}
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold uppercase tracking-wide ${meta.className}`}
         >
-            {resolved === 'whatsapp'
+            {resolved === 'whatsapp' || resolved === 'whatsapp_call'
                 ? <WhatsAppIcon className="w-3.5 h-3.5" />
                 : <Icon className="w-3 h-3" aria-hidden="true" />}
             {meta.label}

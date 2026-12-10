@@ -81,8 +81,8 @@ export const AUTH_ENDPOINTS = {
 };
 
 // Jarvis Base URL configuration: Automatically switches between localhost for development and live for production
-export const JARVIS_BASE_URL = import.meta.env.VITE_JARVIS_BASE_URL || (import.meta.env.MODE === 'development' 
-    ? 'http://localhost:5014' 
+export const JARVIS_BASE_URL = import.meta.env.VITE_JARVIS_BASE_URL || (import.meta.env.MODE === 'development'
+    ? 'http://localhost:5014'
     : 'https://phone.booki.co.za');
 
 // Payment Endpoints
